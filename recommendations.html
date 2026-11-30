@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Style Me | REWEAR</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/recommendations.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">REWEAR.</div>
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="wardrobe.html">Wardrobe</a>
+            <a href="recommendations.html">Style Me</a>
+            <a href="favourites.html">Favourites</a>
+            <a href="planner.html">Planner</a>
+            <a href="login.html">Logout</a>
+        </div>
+    </nav>
+
+    <section class="recommendation-header">
+        <p class="section-label">YOUR PERSONAL STYLIST</p>
+        <h1>Wear your mood.</h1>
+        <p>Discover combinations hiding inside your wardrobe.</p>
+    </section>
+
+    <section class="style-selector">
+
+        <div class="selector-content">
+            <h2>Find your look</h2>
+            <p>Tell us where you're going. We'll help you dress for it.</p>
+
+            <form id="recommendationForm">
+
+                <label for="occasion">Occasion</label>
+                <select id="occasion">
+                    <option value="Casual">Casual</option>
+                    <option value="College">College</option>
+                    <option value="Formal">Formal</option>
+                    <option value="Party">Party</option>
+                    <option value="Work">Work</option>
+                    <option value="Travel">Travel</option>
+                </select>
+
+                <label for="season">Season</label>
+                <select id="season">
+                    <option value="All Season">All Season</option>
+                    <option value="Summer">Summer</option>
+                    <option value="Winter">Winter</option>
+                    <option value="Rainy">Rainy</option>
+                </select>
+
+                <button type="submit">Generate My Outfit</button>
+
+            </form>
+        </div>
+
+        <div class="selector-image">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=80"
+                 alt="Fashion inspiration">
+        </div>
+
+    </section>
+
+    <section class="outfit-section">
+        <div class="outfit-heading">
+            <p class="section-label">STYLE INSPIRATION</p>
+            <h2>Looks to love</h2>
+        </div>
+
+        <div class="outfit-grid">
+
+            <div class="outfit-card">
+                <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80"
+                     alt="Casual outfit">
+                <div class="outfit-info">
+                    <h3>Everyday Ease</h3>
+                    <p>Effortless looks for everyday moments.</p>
+                </div>
+            </div>
+
+            <div class="outfit-card">
+                <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80"
+                     alt="Elegant outfit">
+                <div class="outfit-info">
+                    <h3>Quiet Elegance</h3>
+                    <p>Simple pieces, timeless combinations.</p>
+                </div>
+            </div>
+
+            <div class="outfit-card">
+                <img src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=800&q=80"
+                     alt="Street style">
+                <div class="outfit-info">
+                    <h3>Street Stories</h3>
+                    <p>Make ordinary days a little different.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>REWEAR. &nbsp; | &nbsp; Wear more. Waste less.</p>
+    </footer>
+
+</body>
+</html>

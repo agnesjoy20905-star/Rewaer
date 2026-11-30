@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REWEAR | Wardrobe</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/wardrobe.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">RE<span>WEAR.</span></a>
+
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="wardrobe.html">Wardrobe</a>
+            <a href="recommendations.html">Style Me</a>
+            <a href="favourites.html">Favourites</a>
+            <a href="planner.html">Planner</a>
+        </div>
+
+        <a href="index.html" class="nav-button">Logout ↗</a>
+    </nav>
+
+    <main class="wardrobe-page">
+
+        <section class="wardrobe-header">
+            <div>
+                <p class="eyebrow">YOUR PERSONAL COLLECTION</p>
+                <h1>Your wardrobe,<br><em>your universe.</em></h1>
+                <p class="wardrobe-description">
+                    Every piece you own. Every look you can create.
+                    Explore your personal clothing collection.
+                </p>
+            </div>
+
+            <a href="add-clothing.html" class="wardrobe-add-btn">+ Add New Piece</a>
+        </section>
+
+        <section class="wardrobe-stats">
+            <div>
+                <span>TOTAL PIECES</span>
+                <h2 id="totalItems">00</h2>
+            </div>
+
+            <div>
+                <span>TOPS</span>
+                <h2 id="topCount">00</h2>
+            </div>
+
+            <div>
+                <span>BOTTOMS</span>
+                <h2 id="bottomCount">00</h2>
+            </div>
+
+            <div>
+                <span>OTHERS</span>
+                <h2 id="otherCount">00</h2>
+            </div>
+        </section>
+
+        <section class="wardrobe-collection">
+
+            <div class="collection-heading">
+                <div>
+                    <p class="eyebrow">THE COLLECTION</p>
+                    <h2>Pieces you own.</h2>
+                </div>
+            </div>
+
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="All">All Pieces</button>
+                <button class="filter-btn" data-filter="Top">Tops</button>
+                <button class="filter-btn" data-filter="Bottom">Bottoms</button>
+                <button class="filter-btn" data-filter="Dress">Dresses</button>
+                <button class="filter-btn" data-filter="Shoes">Shoes</button>
+                <button class="filter-btn" data-filter="Accessory">Accessories</button>
+            </div>
+
+            <div class="clothing-grid" id="clothingGrid">
+
+                <div class="clothing-card" data-category="Top">
+                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=85"
+                         alt="White T shirt">
+                    <div class="clothing-info">
+                        <span>TOP</span>
+                        <h3>Classic White Tee</h3>
+                        <p>Casual · White</p>
+                    </div>
+                </div>
+
+                <div class="clothing-card" data-category="Bottom">
+                    <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=85"
+                         alt="Denim jeans">
+                    <div class="clothing-info">
+                        <span>BOTTOM</span>
+                        <h3>Everyday Denim</h3>
+                        <p>Casual · Blue</p>
+                    </div>
+                </div>
+
+                <div class="clothing-card" data-category="Dress">
+                    <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=85"
+                         alt="Fashion dress">
+                    <div class="clothing-info">
+                        <span>DRESS</span>
+                        <h3>Summer Dress</h3>
+                        <p>Summer · Floral</p>
+                    </div>
+                </div>
+
+                <div class="clothing-card" data-category="Top">
+                    <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=85"
+                         alt="Jacket">
+                    <div class="clothing-info">
+                        <span>TOP</span>
+                        <h3>Classic Jacket</h3>
+                        <p>Streetwear · Brown</p>
+                    </div>
+                </div>
+
+                <div class="clothing-card" data-category="Shoes">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=85"
+                         alt="Sneakers">
+                    <div class="clothing-info">
+                        <span>SHOES</span>
+                        <h3>Everyday Sneakers</h3>
+                        <p>Casual · Red</p>
+                    </div>
+                </div>
+
+                <div class="clothing-card" data-category="Accessory">
+                    <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=700&q=85"
+                         alt="Watch">
+                    <div class="clothing-info">
+                        <span>ACCESSORY</span>
+                        <h3>Classic Watch</h3>
+                        <p>Minimal · Black</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <h2>REWEAR.</h2>
+        <p>Wear more. Waste less. Repeat.</p>
+        <p class="copyright">© 2026 REWEAR — Fashion, reimagined.</p>
+    </footer>
+
+    <script src="js/wardrobe.js"></script>
+
+</body>
+</html>

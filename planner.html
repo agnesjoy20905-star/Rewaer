@@ -1,0 +1,105 @@
+
+.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outfit Planner | REWEAR</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/planner.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">REWEAR.</div>
+
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="wardrobe.html">Wardrobe</a>
+            <a href="recommendations.html">Style Me</a>
+            <a href="favourites.html">Favourites</a>
+            <a href="planner.html">Planner</a>
+            <a href="login.html">Logout</a>
+        </div>
+    </nav>
+
+    <section class="planner-header">
+        <p class="section-label">PLAN YOUR STYLE</p>
+        <h1>Tomorrow's look, today.</h1>
+        <p>Make every day a little more stylish with a plan.</p>
+    </section>
+
+    <section class="planner-container">
+
+        <div class="planner-form">
+            <p class="section-label">YOUR STYLE CALENDAR</p>
+            <h2>Plan an outfit</h2>
+            <p>Choose a date and create your outfit plan.</p>
+
+            <form id="plannerForm">
+
+                <label for="planDate">Choose Date</label>
+                <input type="date" id="planDate" required>
+
+                <label for="planOccasion">Occasion</label>
+                <select id="planOccasion" required>
+                    <option value="">Select occasion</option>
+                    <option>Casual</option>
+                    <option>College</option>
+                    <option>Work</option>
+                    <option>Formal</option>
+                    <option>Party</option>
+                    <option>Travel</option>
+                </select>
+
+                <label for="outfitName">Outfit Name</label>
+                <input type="text" id="outfitName"
+                       placeholder="Eg: Monday Casual Look" required>
+
+                <label for="outfitNotes">Notes</label>
+                <textarea id="outfitNotes"
+                          placeholder="Add your outfit ideas..."></textarea>
+
+                <button type="submit">Save My Plan</button>
+
+            </form>
+        </div>
+
+        <div class="planner-image">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=80"
+                 alt="Outfit planning inspiration">
+        </div>
+
+    </section>
+
+    <section class="upcoming-section">
+        <p class="section-label">STAY ORGANIZED</p>
+        <h2>Your upcoming looks</h2>
+
+        <div class="upcoming-card">
+            <div>
+                <h3>Monday Casual Look</h3>
+                <p>College · Your planned outfit</p>
+            </div>
+            <span>Coming Soon</span>
+        </div>
+
+        <div class="upcoming-card">
+            <div>
+                <h3>Weekend Party Look</h3>
+                <p>Party · Your planned outfit</p>
+            </div>
+            <span>Coming Soon</span>
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        <p>REWEAR. &nbsp; | &nbsp; Wear more. Waste less.</p>
+    </footer>
+
+</body>
+</html>
+
