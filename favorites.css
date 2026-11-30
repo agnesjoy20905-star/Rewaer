@@ -1,0 +1,104 @@
+
+.favourite-header {
+    text-align: center;
+    padding: 80px 20px 50px;
+}
+
+.favourite-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 55px;
+    color: #292b24;
+    margin: 15px 0;
+}
+
+.favourite-header p {
+    color: #777;
+}
+
+.favourite-container {
+    padding: 40px 7% 90px;
+}
+
+.favourite-heading {
+    margin-bottom: 35px;
+}
+
+.favourite-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    color: #292b24;
+}
+
+.favourite-heading p {
+    color: #777;
+    font-size: 14px;
+}
+
+.favourite-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.favourite-card {
+    background: #fff;
+    overflow: hidden;
+}
+
+.favourite-card img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+.favourite-card:hover img {
+    transform: scale(1.04);
+}
+
+.favourite-info {
+    padding: 22px;
+}
+
+.favourite-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: #292b24;
+    margin-bottom: 8px;
+}
+
+.favourite-info p {
+    font-size: 14px;
+    color: #777;
+}
+
+.remove-btn {
+    margin-top: 18px;
+    padding: 12px 22px;
+    border: 1px solid #82866a;
+    background: transparent;
+    color: #82866a;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.remove-btn:hover {
+    background: #82866a;
+    color: white;
+}
+
+@media (max-width: 768px) {
+
+    .favourite-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .favourite-header h1 {
+        font-size: 38px;
+    }
+
+    .favourite-container {
+        padding: 30px 20px;
+    }
+
+}
