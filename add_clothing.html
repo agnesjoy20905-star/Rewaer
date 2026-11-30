@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REWEAR | Add Clothing</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/add-clothing.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">RE<span>WEAR.</span></a>
+
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="wardrobe.html">Wardrobe</a>
+            <a href="recommendations.html">Style Me</a>
+            <a href="favourites.html">Favourites</a>
+            <a href="planner.html">Planner</a>
+        </div>
+
+        <a href="wardrobe.html" class="nav-button">← Wardrobe</a>
+    </nav>
+
+    <main class="add-clothing-page">
+
+        <section class="add-header">
+            <p class="eyebrow">WARDROBE MANAGEMENT</p>
+            <h1>Add a new<br><em>piece.</em></h1>
+            <p>Every new piece opens up another styling possibility.</p>
+        </section>
+
+        <section class="add-form-container">
+
+            <div class="form-image">
+                <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85"
+                     alt="Fashion inspiration">
+
+                <div class="form-image-text">
+                    <p>REWEAR YOUR STYLE</p>
+                    <h2>Style begins<br>with what you own.</h2>
+                </div>
+            </div>
+
+            <div class="clothing-form-section">
+
+                <form id="clothingForm">
+
+                    <label for="clothingName">Clothing Name</label>
+                    <input type="text" id="clothingName"
+                           placeholder="e.g. Classic White Shirt" required>
+
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option value="Top">Top</option>
+                        <option value="Bottom">Bottom</option>
+                        <option value="Dress">Dress</option>
+                        <option value="Shoes">Shoes</option>
+                        <option value="Accessory">Accessory</option>
+                    </select>
+
+                    <label for="color">Colour</label>
+                    <input type="text" id="color"
+                           placeholder="e.g. Black, Beige, Blue" required>
+
+                    <label for="season">Season</label>
+                    <select id="season" required>
+                        <option value="">Select Season</option>
+                        <option value="Summer">Summer</option>
+                        <option value="Winter">Winter</option>
+                        <option value="Rainy">Rainy</option>
+                        <option value="All Season">All Season</option>
+                    </select>
+
+                    <label for="occasion">Suitable Occasion</label>
+                    <select id="occasion" required>
+                        <option value="">Select Occasion</option>
+                        <option value="Casual">Casual</option>
+                        <option value="Formal">Formal</option>
+                        <option value="Party">Party</option>
+                        <option value="College">College</option>
+                        <option value="Work">Work</option>
+                        <option value="Travel">Travel</option>
+                    </select>
+
+                    <label for="imageUrl">Image URL</label>
+                    <input type="url" id="imageUrl"
+                           placeholder="Paste image URL (optional)">
+
+                    <button type="submit" class="add-submit-btn">
+                        Add to Wardrobe ↗
+                    </button>
+
+                    <p id="addMessage"></p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <h2>REWEAR.</h2>
+        <p>Wear more. Waste less. Repeat.</p>
+        <p class="copyright">© 2026 REWEAR — Fashion, reimagined.</p>
+    </footer>
+
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Clothes | ReWear</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="wardrobe-header">
+    <h1>ReWear</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="wardrobe.html">Wardrobe</a>
+        <a href="recommendations.html">Outfits</a>
+        <a href="planner.html">Planner</a>
+    </nav>
+</header>
+
+<div class="add-clothing-container">
+
+    <div class="add-clothing-box">
+
+        <h2>Add New Clothing</h2>
+        <p>Build your wardrobe, one piece at a time.</p>
+
+        <form id="clothingForm">
+
+            <label>Clothing Name</label>
+            <input type="text" id="clothingName"
+                   placeholder="Eg: White oversized shirt" required>
+
+            <label>Category</label>
+            <select id="category" required>
+                <option value="">Select category</option>
+                <option value="Tops">Tops</option>
+                <option value="Bottoms">Bottoms</option>
+                <option value="Dresses">Dresses</option>
+                <option value="Shoes">Shoes</option>
+                <option value="Accessories">Accessories</option>
+            </select>
+
+            <label>Colour</label>
+            <input type="text" id="colour"
+                   placeholder="Eg: Black, Blue, White" required>
+
+            <label>Image URL</label>
+            <input type="url" id="imageURL"
+                   placeholder="Paste clothing image link">
+
+            <label>Description</label>
+            <textarea id="description"
+                      placeholder="Describe your clothing item"></textarea>
+
+            <button type="submit" class="save-clothing-btn">
+                Add to Wardrobe
+            </button>
+
+        </form>
+
+        <a href="wardrobe.html" class="back-link">
+            ← Back to Wardrobe
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+    document.getElementById("clothingForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const clothing = {
+            name: document.getElementById("clothingName").value,
+            category: document.getElementById("category").value,
+            colour: document.getElementById("colour").value,
+            image: document.getElementById("imageURL").value,
+            description: document.getElementById("description").value
+        };
+
+        let wardrobe = JSON.parse(localStorage.getItem("rewearClothes")) || [];
+
+        wardrobe.push(clothing);
+
+        localStorage.setItem("rewearClothes", JSON.stringify(wardrobe));
+
+        alert("Clothing added successfully!");
+
+        window.location.href = "wardrobe.html";
+    });
+</script>
+
+</body>
+</html>
