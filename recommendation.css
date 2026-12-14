@@ -1,0 +1,172 @@
+
+.recommendation-header {
+    text-align: center;
+    padding: 80px 20px 45px;
+}
+
+.recommendation-header h1 {
+    font-size: 55px;
+    font-family: 'Playfair Display', serif;
+    color: #292b24;
+    margin: 15px 0;
+}
+
+.recommendation-header p {
+    color: #777;
+}
+
+.section-label {
+    letter-spacing: 3px;
+    font-size: 11px;
+    color: #82866a;
+    text-transform: uppercase;
+}
+
+.style-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 30px 7%;
+    background: #e9e5db;
+    overflow: hidden;
+}
+
+.selector-content {
+    padding: 55px;
+}
+
+.selector-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: #292b24;
+}
+
+.selector-content p {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.selector-content form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.selector-content label {
+    color: #292b24;
+    font-size: 14px;
+}
+
+.selector-content select {
+    padding: 15px;
+    border: 1px solid #d5d0c4;
+    background: #f8f6f1;
+    font-size: 14px;
+    outline: none;
+}
+
+.selector-content button {
+    margin-top: 15px;
+    padding: 16px;
+    border: none;
+    background: #82866a;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.selector-content button:hover {
+    background: #292b24;
+}
+
+.selector-image {
+    height: 100%;
+    min-height: 450px;
+}
+
+.selector-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.outfit-section {
+    padding: 80px 7%;
+}
+
+.outfit-heading {
+    margin-bottom: 35px;
+}
+
+.outfit-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    color: #292b24;
+}
+
+.outfit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.outfit-card {
+    background: #fff;
+    overflow: hidden;
+}
+
+.outfit-card img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+.outfit-card:hover img {
+    transform: scale(1.04);
+}
+
+.outfit-info {
+    padding: 20px;
+}
+
+.outfit-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: #292b24;
+}
+
+.outfit-info p {
+    color: #777;
+    font-size: 14px;
+}
+
+.footer {
+    text-align: center;
+    padding: 35px;
+    color: #777;
+}
+
+@media (max-width: 768px) {
+
+    .style-selector {
+        grid-template-columns: 1fr;
+        margin: 20px;
+    }
+
+    .selector-content {
+        padding: 30px;
+    }
+
+    .selector-image {
+        min-height: 300px;
+    }
+
+    .outfit-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .recommendation-header h1 {
+        font-size: 38px;
+    }
+}
