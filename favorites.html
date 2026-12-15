@@ -8,8 +8,9 @@
     <title>Favourites | REWEAR</title>
 
     <!-- CSS Files -->
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/favorites.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="favorites.css">
+
 </head>
 
 <body>
@@ -22,13 +23,21 @@
         </a>
 
         <div class="nav-links">
+
             <a href="index.html">Home</a>
+
             <a href="dashboard.html">Dashboard</a>
+
             <a href="wardrob.html">My Wardrobe</a>
+
             <a href="recommendations.html">Style Me</a>
+
             <a href="favorites.html" class="active">Favourites</a>
+
             <a href="planner.html">Planner</a>
+
             <a href="login.html">Logout</a>
+
         </div>
 
     </nav>
@@ -56,21 +65,23 @@
         <div class="favourite-heading">
 
             <div>
+
                 <h2>Your favourites</h2>
 
                 <p>
                     A little collection of your best-loved pieces.
                 </p>
+
             </div>
 
         </div>
 
 
-        <!-- Favourite Cards -->
+        <!-- Favourite Grid -->
         <div class="favourite-grid">
 
 
-            <!-- Card 1 -->
+            <!-- Favourite Card 1 -->
             <div class="favourite-card">
 
                 <img
@@ -93,7 +104,7 @@
             </div>
 
 
-            <!-- Card 2 -->
+            <!-- Favourite Card 2 -->
             <div class="favourite-card">
 
                 <img
@@ -116,7 +127,7 @@
             </div>
 
 
-            <!-- Card 3 -->
+            <!-- Favourite Card 3 -->
             <div class="favourite-card">
 
                 <img
@@ -141,6 +152,10 @@
 
         </div>
 
+        <p id="emptyMessage" style="display:none;">
+            No favourite items available.
+        </p>
+
     </section>
 
 
@@ -156,19 +171,36 @@
 
     <!-- Remove Favourite Function -->
     <script>
-        const removeButtons = document.querySelectorAll(".remove-btn");
+
+        const removeButtons =
+            document.querySelectorAll(".remove-btn");
+
+        const favouriteGrid =
+            document.querySelector(".favourite-grid");
+
+        const emptyMessage =
+            document.getElementById("emptyMessage");
+
 
         removeButtons.forEach(button => {
 
             button.addEventListener("click", function() {
 
-                const card = this.closest(".favourite-card");
+                const card =
+                    this.closest(".favourite-card");
 
                 card.remove();
+
+                if (favouriteGrid.children.length === 0) {
+
+                    emptyMessage.style.display = "block";
+
+                }
 
             });
 
         });
+
     </script>
 
 </body>
