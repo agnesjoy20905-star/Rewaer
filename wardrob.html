@@ -1,14 +1,17 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>My Wardrobe | REWEAR</title>
 
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="wardrob.css">
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/wardrob.css">
+
 </head>
 
 <body>
@@ -29,6 +32,7 @@
 
     </header>
 
+
     <!-- Main Container -->
     <main class="wardrobe-container">
 
@@ -46,6 +50,7 @@
 
         </section>
 
+
         <!-- Search and Filters -->
         <section class="wardrobe-tools">
 
@@ -58,27 +63,39 @@
 
             <div class="category-buttons">
 
-                <button type="button" class="filter-btn active" data-category="All">
+                <button type="button"
+                        class="filter-btn active"
+                        data-category="All">
                     All
                 </button>
 
-                <button type="button" class="filter-btn" data-category="Tops">
+                <button type="button"
+                        class="filter-btn"
+                        data-category="Tops">
                     Tops
                 </button>
 
-                <button type="button" class="filter-btn" data-category="Bottoms">
+                <button type="button"
+                        class="filter-btn"
+                        data-category="Bottoms">
                     Bottoms
                 </button>
 
-                <button type="button" class="filter-btn" data-category="Dresses">
+                <button type="button"
+                        class="filter-btn"
+                        data-category="Dresses">
                     Dresses
                 </button>
 
-                <button type="button" class="filter-btn" data-category="Shoes">
+                <button type="button"
+                        class="filter-btn"
+                        data-category="Shoes">
                     Shoes
                 </button>
 
-                <button type="button" class="filter-btn" data-category="Accessories">
+                <button type="button"
+                        class="filter-btn"
+                        data-category="Accessories">
                     Accessories
                 </button>
 
@@ -86,76 +103,107 @@
 
         </section>
 
+
         <!-- Clothing Collection -->
         <section class="clothes-grid" id="clothesGrid">
 
+            <!-- Clothing 1 -->
             <div class="clothing-card" data-category="Tops">
+
                 <img
                     src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=500&q=80"
                     alt="White T-shirt"
                 >
+
                 <div class="clothing-info">
                     <h3>Classic White Tee</h3>
                     <p>Tops</p>
                 </div>
+
             </div>
 
+
+            <!-- Clothing 2 -->
             <div class="clothing-card" data-category="Bottoms">
+
                 <img
                     src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=500&q=80"
                     alt="Blue jeans"
                 >
+
                 <div class="clothing-info">
                     <h3>Blue Denim</h3>
                     <p>Bottoms</p>
                 </div>
+
             </div>
 
+
+            <!-- Clothing 3 -->
             <div class="clothing-card" data-category="Dresses">
+
                 <img
                     src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=500&q=80"
                     alt="Summer Dress"
                 >
+
                 <div class="clothing-info">
                     <h3>Summer Dress</h3>
                     <p>Dresses</p>
                 </div>
+
             </div>
 
+
+            <!-- Clothing 4 -->
             <div class="clothing-card" data-category="Shoes">
+
                 <img
                     src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80"
                     alt="Sneakers"
                 >
+
                 <div class="clothing-info">
                     <h3>Everyday Sneakers</h3>
                     <p>Shoes</p>
                 </div>
+
             </div>
 
+
+            <!-- Clothing 5 -->
             <div class="clothing-card" data-category="Accessories">
+
                 <img
                     src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=500&q=80"
                     alt="Handbag"
                 >
+
                 <div class="clothing-info">
                     <h3>Everyday Bag</h3>
                     <p>Accessories</p>
                 </div>
+
             </div>
 
+
+            <!-- Clothing 6 -->
             <div class="clothing-card" data-category="Tops">
+
                 <img
                     src="https://images.unsplash.com/photo-1564257577-3d4f1b5c7f5e?auto=format&fit=crop&w=500&q=80"
                     alt="Fashion Top"
                 >
+
                 <div class="clothing-info">
                     <h3>Casual Top</h3>
                     <p>Tops</p>
                 </div>
+
             </div>
 
         </section>
+
 
         <!-- Empty Message -->
         <p id="emptyMessage" style="display: none;">
@@ -164,82 +212,17 @@
 
     </main>
 
+
     <!-- Footer -->
     <footer class="footer">
+
         <p>REWEAR. | Wear more. Waste less.</p>
+
     </footer>
 
-    <!-- Search and Category Filter -->
-    <script>
 
-        const filterButtons = document.querySelectorAll(".filter-btn");
-
-        const clothingCards = document.querySelectorAll(".clothing-card");
-
-        const searchInput = document.getElementById("searchInput");
-
-        const emptyMessage = document.getElementById("emptyMessage");
-
-        let selectedCategory = "All";
-
-        function filterClothes() {
-
-            const searchText = searchInput.value.toLowerCase().trim();
-
-            let visibleCount = 0;
-
-            clothingCards.forEach(card => {
-
-                const category = card.dataset.category;
-
-                const name = card.querySelector("h3").textContent.toLowerCase();
-
-                const categoryMatch =
-                    selectedCategory === "All" ||
-                    category === selectedCategory;
-
-                const searchMatch = name.includes(searchText);
-
-                if (categoryMatch && searchMatch) {
-
-                    card.style.display = "";
-
-                    visibleCount++;
-
-                } else {
-
-                    card.style.display = "none";
-
-                }
-
-            });
-
-            emptyMessage.style.display =
-                visibleCount === 0 ? "block" : "none";
-
-        }
-
-        filterButtons.forEach(button => {
-
-            button.addEventListener("click", () => {
-
-                filterButtons.forEach(btn => {
-                    btn.classList.remove("active");
-                });
-
-                button.classList.add("active");
-
-                selectedCategory = button.dataset.category;
-
-                filterClothes();
-
-            });
-
-        });
-
-        searchInput.addEventListener("input", filterClothes);
-
-    </script>
+    <!-- JavaScript File -->
+    <script src="js/wardrob.js"></script>
 
 </body>
 </html>
