@@ -1,19 +1,87 @@
+```css
+/* ==============================
+   REWEAR - FAVOURITES PAGE
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f4f1e9;
+    color: #292b24;
+    font-family: Arial, sans-serif;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 7%;
+    background: #f4f1e9;
+    border-bottom: 1px solid #dedbd2;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: bold;
+    color: #292b24;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #69695f;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #82866a;
+}
+
+/* FAVOURITE HEADER */
 
 .favourite-header {
     text-align: center;
     padding: 80px 20px 50px;
 }
 
+.section-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #82866a;
+}
+
 .favourite-header h1 {
     font-family: 'Playfair Display', serif;
     font-size: 55px;
+    font-weight: 500;
     color: #292b24;
     margin: 15px 0;
 }
 
 .favourite-header p {
     color: #777;
+    line-height: 1.8;
 }
+
+/* FAVOURITE CONTAINER */
 
 .favourite-container {
     padding: 40px 7% 90px;
@@ -26,13 +94,17 @@
 .favourite-heading h2 {
     font-family: 'Playfair Display', serif;
     font-size: 35px;
+    font-weight: 500;
     color: #292b24;
 }
 
 .favourite-heading p {
     color: #777;
     font-size: 14px;
+    margin-top: 8px;
 }
+
+/* FAVOURITE GRID */
 
 .favourite-grid {
     display: grid;
@@ -40,21 +112,31 @@
     gap: 25px;
 }
 
+/* FAVOURITE CARD */
+
 .favourite-card {
     background: #fff;
     overflow: hidden;
+    transition: 0.3s;
+}
+
+.favourite-card:hover {
+    transform: translateY(-5px);
 }
 
 .favourite-card img {
     width: 100%;
     height: 400px;
     object-fit: cover;
+    display: block;
     transition: 0.4s;
 }
 
 .favourite-card:hover img {
     transform: scale(1.04);
 }
+
+/* CARD INFORMATION */
 
 .favourite-info {
     padding: 22px;
@@ -63,6 +145,7 @@
 .favourite-info h3 {
     font-family: 'Playfair Display', serif;
     font-size: 24px;
+    font-weight: 500;
     color: #292b24;
     margin-bottom: 8px;
 }
@@ -72,6 +155,8 @@
     color: #777;
 }
 
+/* REMOVE BUTTON */
+
 .remove-btn {
     margin-top: 18px;
     padding: 12px 22px;
@@ -79,6 +164,7 @@
     background: transparent;
     color: #82866a;
     cursor: pointer;
+    font-size: 12px;
     transition: 0.3s;
 }
 
@@ -87,10 +173,49 @@
     color: white;
 }
 
-@media (max-width: 768px) {
+/* EMPTY MESSAGE */
+
+#emptyMessage {
+    text-align: center;
+    padding: 40px;
+    color: #82866a;
+    font-size: 15px;
+}
+
+/* FOOTER */
+
+.footer {
+    background: #292b24;
+    color: #f4f1e9;
+    text-align: center;
+    padding: 28px 15px;
+    font-size: 12px;
+}
+
+/* TABLET RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .favourite-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .navbar {
+        align-items: flex-start;
+    }
+
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
 
     .favourite-grid {
         grid-template-columns: 1fr;
+    }
+
+    .favourite-header {
+        padding: 55px 20px 35px;
     }
 
     .favourite-header h1 {
@@ -101,4 +226,21 @@
         padding: 30px 20px;
     }
 
+    .favourite-heading h2 {
+        font-size: 29px;
+    }
+
+    .favourite-card img {
+        height: 330px;
+    }
+
+    .navbar {
+        padding: 20px 5%;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
 }
+```
