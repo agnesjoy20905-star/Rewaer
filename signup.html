@@ -1,16 +1,25 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>REWEAR | Create Account</title>
+
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="login.css">
 </head>
+
 <body>
 
+    <!-- NAVBAR -->
     <nav class="navbar">
-        <a href="index.html" class="logo">RE<span>WEAR.</span></a>
+
+        <a href="index.html" class="logo">
+            RE<span>WEAR.</span>
+        </a>
 
         <div class="nav-links">
             <a href="index.html">Home</a>
@@ -18,27 +27,43 @@
         </div>
 
         <a href="index.html" class="nav-button">← Back Home</a>
+
     </nav>
 
+    <!-- SIGNUP SECTION -->
     <section class="login-container">
 
+        <!-- IMAGE -->
         <div class="login-image">
-            <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=85"
-                 alt="Fashion portrait">
+
+            <img
+                src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=85"
+                alt="Fashion portrait">
 
             <div class="login-image-text">
+
                 <p>WELCOME TO REWEAR</p>
-                <h2>A new chapter<br>in your style.</h2>
+
+                <h2>
+                    A new chapter<br>
+                    in your style.
+                </h2>
+
             </div>
+
         </div>
 
+        <!-- SIGNUP FORM -->
         <div class="login-form-section">
 
             <div class="login-form">
 
                 <p class="eyebrow">CREATE YOUR ACCOUNT</p>
 
-                <h1>Join the<br><em>movement.</em></h1>
+                <h1>
+                    Join the<br>
+                    <em>movement.</em>
+                </h1>
 
                 <p class="login-subtitle">
                     Create your account and give your wardrobe a fresh start.
@@ -47,18 +72,42 @@
                 <form id="signupForm">
 
                     <label for="name">Full Name</label>
-                    <input type="text" id="name" placeholder="Enter your name" required>
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your name"
+                        required>
 
                     <label for="signupEmail">Email Address</label>
-                    <input type="email" id="signupEmail" placeholder="Enter your email" required>
+
+                    <input
+                        type="email"
+                        id="signupEmail"
+                        placeholder="Enter your email"
+                        required>
 
                     <label for="signupPassword">Password</label>
-                    <input type="password" id="signupPassword" placeholder="Create a password" required>
+
+                    <input
+                        type="password"
+                        id="signupPassword"
+                        placeholder="Create a password"
+                        required
+                        minlength="6">
 
                     <label for="confirmPassword">Confirm Password</label>
-                    <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
 
-                    <button type="submit" class="login-submit">Create Account ↗</button>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Confirm your password"
+                        required
+                        minlength="6">
+
+                    <button type="submit" class="login-submit">
+                        Create Account ↗
+                    </button>
 
                 </form>
 
@@ -67,7 +116,7 @@
                     <a href="login.html">Sign In</a>
                 </p>
 
-                <p id="signupMessage"></p>
+                <p id="signupMessage" aria-live="polite"></p>
 
             </div>
 
@@ -75,5 +124,41 @@
 
     </section>
 
+    <!-- SIGNUP VALIDATION -->
+    <script>
+
+        const signupForm = document.getElementById("signupForm");
+
+        signupForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+
+            const email = document.getElementById("signupEmail").value.trim();
+
+            const password = document.getElementById("signupPassword").value;
+
+            const confirmPassword = document.getElementById("confirmPassword").value;
+
+            const message = document.getElementById("signupMessage");
+
+            if (password !== confirmPassword) {
+
+                message.textContent = "Passwords do not match!";
+                message.style.color = "red";
+
+                return;
+            }
+
+            message.textContent = "Signup form completed successfully!";
+            message.style.color = "green";
+
+        });
+
+    </script>
+
 </body>
+
 </html>
+```
