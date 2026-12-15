@@ -35,7 +35,7 @@ body {
 }
 
 .wardrobe-header .logo {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Playfair Display', Georgia, serif;
     font-size: 28px;
     font-weight: bold;
     color: #292b24;
@@ -88,7 +88,7 @@ body {
 }
 
 .wardrobe-heading h2 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Playfair Display', Georgia, serif;
     font-size: clamp(40px, 5vw, 65px);
     font-weight: 500;
     line-height: 1.2;
@@ -209,7 +209,7 @@ body {
 }
 
 .clothing-info h3 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Playfair Display', Georgia, serif;
     font-size: 25px;
     font-weight: 500;
     margin-top: 8px;
@@ -262,7 +262,6 @@ body {
     .clothing-card img {
         height: 320px;
     }
-
 }
 
 /* MOBILE */
@@ -323,7 +322,6 @@ body {
     .clothing-info {
         padding: 18px;
     }
-
 }
 
 /* SMALL MOBILE */
@@ -350,6 +348,5 @@ body {
         padding: 9px 11px;
         font-size: 11px;
     }
-
 }
 ```
