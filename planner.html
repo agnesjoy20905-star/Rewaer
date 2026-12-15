@@ -1,4 +1,3 @@
-{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 
@@ -9,8 +8,9 @@
     <title>Outfit Planner | REWEAR</title>
 
     <!-- CSS Files -->
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
-    <link rel="stylesheet" href="{% static 'css/planner.css' %}">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/planner.css">
+
 </head>
 
 <body>
@@ -18,18 +18,26 @@
     <!-- Navigation Bar -->
     <nav class="navbar">
 
-        <a href="{% url 'home' %}" class="logo">
+        <a href="index.html" class="logo">
             REWEAR.
         </a>
 
         <div class="nav-links">
-            <a href="{% url 'home' %}">Home</a>
+
+            <a href="index.html">Home</a>
+
             <a href="dashboard.html">Dashboard</a>
+
             <a href="wardrob.html">My Wardrobe</a>
+
             <a href="recommendations.html">Style Me</a>
+
             <a href="favorites.html">Favourites</a>
+
             <a href="planner.html" class="active">Planner</a>
+
             <a href="login.html">Logout</a>
+
         </div>
 
     </nav>
@@ -38,11 +46,15 @@
     <!-- Planner Header -->
     <section class="planner-header">
 
-        <p class="section-label">PLAN YOUR STYLE</p>
+        <p class="section-label">
+            PLAN YOUR STYLE
+        </p>
 
         <h1>Tomorrow's look, today.</h1>
 
-        <p>Make every day a little more stylish with a plan.</p>
+        <p>
+            Make every day a little more stylish with a plan.
+        </p>
 
     </section>
 
@@ -53,30 +65,55 @@
         <!-- Planner Form -->
         <div class="planner-form">
 
-            <p class="section-label">YOUR STYLE CALENDAR</p>
+            <p class="section-label">
+                YOUR STYLE CALENDAR
+            </p>
 
             <h2>Plan an outfit</h2>
 
-            <p>Choose a date and create your outfit plan.</p>
+            <p>
+                Choose a date and create your outfit plan.
+            </p>
 
             <form id="plannerForm">
 
-                <label for="planDate">Choose Date</label>
-                <input type="date" id="planDate" required>
+                <label for="planDate">
+                    Choose Date
+                </label>
 
-                <label for="planOccasion">Occasion</label>
+                <input
+                    type="date"
+                    id="planDate"
+                    required
+                >
+
+                <label for="planOccasion">
+                    Occasion
+                </label>
 
                 <select id="planOccasion" required>
-                    <option value="">Select occasion</option>
+
+                    <option value="">
+                        Select occasion
+                    </option>
+
                     <option value="Casual">Casual</option>
+
                     <option value="College">College</option>
+
                     <option value="Work">Work</option>
+
                     <option value="Formal">Formal</option>
+
                     <option value="Party">Party</option>
+
                     <option value="Travel">Travel</option>
+
                 </select>
 
-                <label for="outfitName">Outfit Name</label>
+                <label for="outfitName">
+                    Outfit Name
+                </label>
 
                 <input
                     type="text"
@@ -85,14 +122,18 @@
                     required
                 >
 
-                <label for="outfitNotes">Notes</label>
+                <label for="outfitNotes">
+                    Notes
+                </label>
 
                 <textarea
                     id="outfitNotes"
                     placeholder="Add your outfit ideas..."
                 ></textarea>
 
-                <button type="submit">Save My Plan</button>
+                <button type="submit">
+                    Save My Plan
+                </button>
 
             </form>
 
@@ -115,26 +156,36 @@
     <!-- Upcoming Plans -->
     <section class="upcoming-section">
 
-        <p class="section-label">STAY ORGANIZED</p>
+        <p class="section-label">
+            STAY ORGANIZED
+        </p>
 
         <h2>Your upcoming looks</h2>
 
         <div id="upcomingPlans">
 
+            <!-- Default Plan 1 -->
             <div class="upcoming-card">
+
                 <div>
                     <h3>Monday Casual Look</h3>
                     <p>College · Your planned outfit</p>
                 </div>
+
                 <span>Coming Soon</span>
+
             </div>
 
+            <!-- Default Plan 2 -->
             <div class="upcoming-card">
+
                 <div>
                     <h3>Weekend Party Look</h3>
                     <p>Party · Your planned outfit</p>
                 </div>
+
                 <span>Coming Soon</span>
+
             </div>
 
         </div>
@@ -144,34 +195,47 @@
 
     <!-- Footer -->
     <footer class="footer">
-        <p>REWEAR. &nbsp; | &nbsp; Wear more. Waste less.</p>
+
+        <p>
+            REWEAR. &nbsp; | &nbsp; Wear more. Waste less.
+        </p>
+
     </footer>
 
 
     <!-- Planner JavaScript -->
     <script>
 
-        const plannerForm = document.getElementById("plannerForm");
+        const plannerForm =
+            document.getElementById("plannerForm");
 
-        const upcomingPlans = document.getElementById("upcomingPlans");
+        const upcomingPlans =
+            document.getElementById("upcomingPlans");
 
 
         plannerForm.addEventListener("submit", function(event) {
 
             event.preventDefault();
 
-            const date = document.getElementById("planDate").value;
+            const date =
+                document.getElementById("planDate").value;
 
-            const occasion = document.getElementById("planOccasion").value;
+            const occasion =
+                document.getElementById("planOccasion").value;
 
-            const outfitName = document.getElementById("outfitName").value.trim();
+            const outfitName =
+                document.getElementById("outfitName").value.trim();
 
-            const notes = document.getElementById("outfitNotes").value.trim();
+            const notes =
+                document.getElementById("outfitNotes").value.trim();
 
 
             if (!date || !occasion || !outfitName) {
+
                 alert("Please fill all required fields.");
+
                 return;
+
             }
 
 
