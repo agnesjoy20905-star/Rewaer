@@ -1,10 +1,54 @@
+
 const filterButtons = document.querySelectorAll(".filter-btn");
 const clothingCards = document.querySelectorAll(".clothing-card");
 
-filterButtons.forEach(button => {
-    button.addEventListener("click", () => {
+const searchInput = document.getElementById("searchInput");
+const emptyMessage = document.getElementById("emptyMessage");
 
-        const selectedCategory = button.dataset.filter;
+// Category Filter
+let selectedCategory = "All";
+
+function filterClothes() {
+
+    const searchText = searchInput
+        ? searchInput.value.toLowerCase().trim()
+        : "";
+
+    let visibleCount = 0;
+
+    clothingCards.forEach(card => {
+
+        const category = card.dataset.category;
+
+        const name = card.querySelector("h3")
+            ? card.querySelector("h3").textContent.toLowerCase()
+            : "";
+
+        const categoryMatch =
+            selectedCategory === "All" ||
+            category === selectedCategory;
+
+        const searchMatch = name.includes(searchText);
+
+        if (categoryMatch && searchMatch) {
+            card.style.display = "";
+            visibleCount++;
+        } else {
+            card.style.display = "none";
+        }
+
+    });
+
+    if (emptyMessage) {
+        emptyMessage.style.display =
+            visibleCount === 0 ? "block" : "none";
+    }
+}
+
+// Filter Button Click
+filterButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
 
         filterButtons.forEach(btn => {
             btn.classList.remove("active");
@@ -12,33 +56,36 @@ filterButtons.forEach(button => {
 
         button.classList.add("active");
 
-        clothingCards.forEach(card => {
+        selectedCategory = button.dataset.category;
 
-            if (selectedCategory === "All" ||
-                card.dataset.category === selectedCategory) {
-
-                card.style.display = "block";
-
-            } else {
-
-                card.style.display = "none";
-
-            }
-
-        });
+        filterClothes();
 
     });
+
 });
 
-document.getElementById("totalItems").textContent = clothingCards.length;
+// Search
+if (searchInput) {
+    searchInput.addEventListener("input", filterClothes);
+}
 
-document.getElementById("topCount").textContent =
-    document.querySelectorAll('[data-category="Top"]').length;
+// Wardrobe Counts
+const totalItems = document.getElementById("totalItems");
+const topCount = document.getElementById("topCount");
+const bottomCount = document.getElementById("bottomCount");
+const otherCount = document.getElementById("otherCount");
 
-document.getElementById("bottomCount").textContent =
-    document.querySelectorAll('[data-category="Bottom"]').length;
+const tops = document.querySelectorAll(
+    '.clothing-card[data-category="Tops"]'
+).length;
 
-document.getElementById("otherCount").textContent =
-    clothingCards.length -
-    document.querySelectorAll('[data-category="Top"]').length -
-    document.querySelectorAll('[data-category="Bottom"]').length;
+const bottoms = document.querySelectorAll(
+    '.clothing-card[data-category="Bottoms"]'
+).length;
+
+const others = clothingCards.length - tops - bottoms;
+
+if (totalItems) totalItems.textContent = clothingCards.length;
+if (topCount) topCount.textContent = tops;
+if (bottomCount) bottomCount.textContent = bottoms;
+if (otherCount) otherCount.textContent = others;
