@@ -1,4 +1,17 @@
 ```css
+/* GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f6f1;
+    overflow-x: hidden;
+}
+
 /* RECOMMENDATION HEADER */
 .recommendation-header {
     text-align: center;
@@ -14,6 +27,7 @@
 
 .recommendation-header p {
     color: #777;
+    line-height: 1.6;
 }
 
 .section-label {
@@ -40,11 +54,13 @@
     font-family: 'Playfair Display', serif;
     font-size: 36px;
     color: #292b24;
+    margin-bottom: 15px;
 }
 
 .selector-content p {
     color: #777;
     margin-bottom: 30px;
+    line-height: 1.6;
 }
 
 .selector-content form {
@@ -141,11 +157,13 @@
     font-family: 'Playfair Display', serif;
     font-size: 24px;
     color: #292b24;
+    margin-bottom: 10px;
 }
 
 .outfit-info p {
     color: #777;
     font-size: 14px;
+    line-height: 1.6;
 }
 
 /* FOOTER */
@@ -155,7 +173,7 @@
     color: #777;
 }
 
-/* TABLET AND MOBILE */
+/* TABLET */
 @media (max-width: 768px) {
     .style-selector {
         grid-template-columns: 1fr;
@@ -171,7 +189,7 @@
     }
 
     .outfit-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, 1fr);
     }
 
     .recommendation-header h1 {
@@ -180,6 +198,33 @@
 
     .outfit-heading h2 {
         font-size: 32px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+    .outfit-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .outfit-card img {
+        height: 320px;
+    }
+
+    .recommendation-header {
+        padding: 55px 15px 30px;
+    }
+
+    .selector-content {
+        padding: 25px;
+    }
+
+    .selector-content h2 {
+        font-size: 28px;
+    }
+
+    .outfit-section {
+        padding: 50px 20px;
     }
 }
 ```
