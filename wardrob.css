@@ -9,10 +9,15 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     background: #f4f1e9;
     color: #292b24;
-    font-family: Arial, sans-serif;
+    font-family: 'DM Sans', Arial, sans-serif;
+    min-height: 100vh;
 }
 
 /* HEADER */
@@ -28,12 +33,16 @@ body {
     gap: 20px;
 }
 
-.logo {
+.wardrobe-header .logo {
     font-family: 'Playfair Display', serif;
     font-size: 28px;
     font-weight: bold;
     color: #292b24;
     text-decoration: none;
+}
+
+.wardrobe-header .logo span {
+    color: #82866a;
 }
 
 .wardrobe-header nav {
@@ -59,6 +68,7 @@ body {
 
 .wardrobe-container {
     padding: 65px 7%;
+    min-height: 70vh;
 }
 
 /* HEADING */
@@ -69,12 +79,14 @@ body {
     align-items: flex-end;
     flex-wrap: wrap;
     gap: 30px;
+    margin-bottom: 10px;
 }
 
 .wardrobe-heading h2 {
     font-family: 'Playfair Display', serif;
     font-size: clamp(40px, 5vw, 65px);
     font-weight: 500;
+    line-height: 1.2;
 }
 
 .wardrobe-heading p {
@@ -94,6 +106,7 @@ body {
     font-size: 13px;
     transition: 0.3s;
     display: inline-block;
+    border-radius: 3px;
 }
 
 .add-clothes-btn:hover {
@@ -110,15 +123,22 @@ body {
     width: 100%;
     padding: 17px 20px;
     border: 1px solid #c9c6bc;
-    background: transparent;
+    background: #fff;
     outline: none;
     font-size: 14px;
     color: #292b24;
     margin-bottom: 25px;
+    border-radius: 3px;
+    transition: 0.3s;
 }
 
 #searchInput:focus {
     border-color: #82866a;
+    box-shadow: 0 0 0 2px rgba(130, 134, 106, 0.12);
+}
+
+#searchInput::placeholder {
+    color: #99998f;
 }
 
 .category-buttons {
@@ -135,6 +155,7 @@ body {
     color: #292b24;
     cursor: pointer;
     font-size: 12px;
+    border-radius: 3px;
     transition: 0.3s;
 }
 
@@ -149,7 +170,7 @@ body {
 
 .clothes-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 25px;
 }
 
@@ -159,10 +180,12 @@ body {
     background: #e9e6dd;
     transition: 0.3s;
     overflow: hidden;
+    min-width: 0;
 }
 
 .clothing-card:hover {
     transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(41, 43, 36, 0.08);
 }
 
 .clothing-card img {
@@ -181,12 +204,14 @@ body {
     font-size: 25px;
     font-weight: 500;
     margin-top: 8px;
+    overflow-wrap: anywhere;
 }
 
 .clothing-info p {
     font-size: 12px;
     color: #69695f;
     margin-top: 10px;
+    line-height: 1.6;
 }
 
 /* EMPTY MESSAGE */
@@ -214,11 +239,15 @@ body {
 @media (max-width: 900px) {
 
     .clothes-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .wardrobe-header {
         align-items: flex-start;
+    }
+
+    .clothing-card img {
+        height: 320px;
     }
 
 }
@@ -233,10 +262,16 @@ body {
 
     .clothes-grid {
         grid-template-columns: 1fr;
+        gap: 22px;
     }
 
     .clothing-card img {
         height: 330px;
+    }
+
+    .wardrobe-heading {
+        align-items: flex-start;
+        gap: 20px;
     }
 
     .wardrobe-heading h2 {
@@ -251,9 +286,52 @@ body {
         gap: 15px;
     }
 
+    .wardrobe-tools {
+        margin-top: 35px;
+    }
+
     .category-buttons {
         gap: 8px;
     }
 
     .filter-btn {
-        padding: 10px 14
+        padding: 10px 14px;
+    }
+
+    .add-clothes-btn {
+        padding: 14px 18px;
+    }
+
+    .clothing-info {
+        padding: 18px;
+    }
+
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+
+    .wardrobe-heading h2 {
+        font-size: 35px;
+    }
+
+    .wardrobe-header nav {
+        gap: 10px;
+    }
+
+    .wardrobe-header nav a {
+        font-size: 11px;
+    }
+
+    .clothing-card img {
+        height: 280px;
+    }
+
+    .filter-btn {
+        padding: 9px 11px;
+        font-size: 11px;
+    }
+
+}
+```
