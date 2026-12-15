@@ -8,8 +8,8 @@
     <title>Outfit Planner | REWEAR</title>
 
     <!-- CSS Files -->
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/planner.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/planner.css">
 
 </head>
 
@@ -25,17 +25,11 @@
         <div class="nav-links">
 
             <a href="index.html">Home</a>
-
             <a href="dashboard.html">Dashboard</a>
-
             <a href="wardrob.html">My Wardrobe</a>
-
             <a href="recommendations.html">Style Me</a>
-
             <a href="favorites.html">Favourites</a>
-
             <a href="planner.html" class="active">Planner</a>
-
             <a href="login.html">Logout</a>
 
         </div>
@@ -77,9 +71,7 @@
 
             <form id="plannerForm">
 
-                <label for="planDate">
-                    Choose Date
-                </label>
+                <label for="planDate">Choose Date</label>
 
                 <input
                     type="date"
@@ -87,33 +79,21 @@
                     required
                 >
 
-                <label for="planOccasion">
-                    Occasion
-                </label>
+                <label for="planOccasion">Occasion</label>
 
                 <select id="planOccasion" required>
 
-                    <option value="">
-                        Select occasion
-                    </option>
-
+                    <option value="">Select occasion</option>
                     <option value="Casual">Casual</option>
-
                     <option value="College">College</option>
-
                     <option value="Work">Work</option>
-
                     <option value="Formal">Formal</option>
-
                     <option value="Party">Party</option>
-
                     <option value="Travel">Travel</option>
 
                 </select>
 
-                <label for="outfitName">
-                    Outfit Name
-                </label>
+                <label for="outfitName">Outfit Name</label>
 
                 <input
                     type="text"
@@ -122,9 +102,7 @@
                     required
                 >
 
-                <label for="outfitNotes">
-                    Notes
-                </label>
+                <label for="outfitNotes">Notes</label>
 
                 <textarea
                     id="outfitNotes"
@@ -206,28 +184,22 @@
     <!-- Planner JavaScript -->
     <script>
 
-        const plannerForm =
-            document.getElementById("plannerForm");
+        const plannerForm = document.getElementById("plannerForm");
 
-        const upcomingPlans =
-            document.getElementById("upcomingPlans");
+        const upcomingPlans = document.getElementById("upcomingPlans");
 
 
         plannerForm.addEventListener("submit", function(event) {
 
             event.preventDefault();
 
-            const date =
-                document.getElementById("planDate").value;
+            const date = document.getElementById("planDate").value;
 
-            const occasion =
-                document.getElementById("planOccasion").value;
+            const occasion = document.getElementById("planOccasion").value;
 
-            const outfitName =
-                document.getElementById("outfitName").value.trim();
+            const outfitName = document.getElementById("outfitName").value.trim();
 
-            const notes =
-                document.getElementById("outfitNotes").value.trim();
+            const notes = document.getElementById("outfitNotes").value.trim();
 
 
             if (!date || !occasion || !outfitName) {
@@ -239,11 +211,13 @@
             }
 
 
+            // Create outfit card
             const card = document.createElement("div");
 
             card.className = "upcoming-card";
 
 
+            // Outfit details
             const details = document.createElement("div");
 
             const heading = document.createElement("h3");
@@ -263,6 +237,7 @@
             details.appendChild(description);
 
 
+            // Status
             const status = document.createElement("span");
 
             status.textContent = "Planned";
@@ -273,9 +248,11 @@
             card.appendChild(status);
 
 
+            // Add card to upcoming plans
             upcomingPlans.appendChild(card);
 
 
+            // Reset form
             plannerForm.reset();
 
             alert("Your outfit plan has been saved!");
